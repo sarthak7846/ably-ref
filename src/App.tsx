@@ -6,12 +6,20 @@ import { ChatList } from "./ChatList";
 import { useMemo, useState } from "react";
 import { getUserIdFromToken } from "./utils/jwt";
 import { UserChannelMessages } from "./UserChannelMessages";
+import { useChatStore } from "./store/chat-ui-store";
 
 function App({ userLabel, token }: { userLabel?: string; token: string }) {
   const [selectedChatId, setSelectedChatId] = useState<string | null>(null);
 
+  const setActiveConversation = useChatStore((s) => s.setActiveConversation);
+
   // Extract user ID from token
   const userId = useMemo(() => getUserIdFromToken(token), [token]);
+
+  const chatSelectionHandler = (chatId: string, userId: string) => {
+    setSelectedChatId(chatId);
+    setActiveConversation(chatId, userId);
+  };
 
   return (
     <div className="flex bg-white flex-col h-full  border-blue-500 rounded-lg overflow-hidden mx-auto font-sans">
@@ -19,8 +27,9 @@ function App({ userLabel, token }: { userLabel?: string; token: string }) {
         {/* Chat List Sidebar */}
         <ChatList
           selectedChatId={selectedChatId}
-          onSelectChat={setSelectedChatId}
+          onSelectChat={chatSelectionHandler}
           token={token}
+          userId={userId ?? ""}
         />
 
         {/* Main Content Area */}

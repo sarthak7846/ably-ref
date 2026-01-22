@@ -2,7 +2,7 @@
 import type { Message } from "ably";
 import { useChannel } from "ably/react";
 import { useEffect, useMemo, useState } from "react";
-import { getRoleFromToken } from "./utils/jwt";
+import { getRoleFromToken, getUserIdFromToken } from "./utils/jwt";
 
 function MessageView({ message }: { message: Message }) {
   const isMine = message.clientId === "my-first-client";
@@ -33,8 +33,16 @@ export function Messages({
   // Subscribe to messages on the current channel
   const { publish } = useChannel(
     channelName || "",
-    "conversation.new_message",
+    "message.new",
     (message) => {
+      console.log(
+        "new message in conversation channel",
+        channelName,
+        "current user = ",
+        getUserIdFromToken(token),
+        message
+      );
+
       setMessages((prevMessages) => [...prevMessages, message]);
     }
   );
@@ -48,7 +56,7 @@ export function Messages({
     if (!inputValue.trim() || !channelName) return;
 
     publish({
-      name: "conversation.new_message",
+      name: "message.new",
       data: {
         content: inputValue.trim(),
         senderRole: userRole,

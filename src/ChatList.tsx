@@ -14,10 +14,12 @@ export function ChatList({
   selectedChatId,
   onSelectChat,
   token,
+  userId,
 }: {
   selectedChatId: string | null;
-  onSelectChat: (chatId: string) => void;
+  onSelectChat: (chatId: string, userId: string) => void;
   token: string;
+  userId: string;
 }) {
   const [chats, setChats] = useState<Chat[]>([]);
   const [loading, setLoading] = useState(true);
@@ -28,7 +30,7 @@ export function ChatList({
       try {
         setLoading(true);
         const response = await fetch(
-          `${import.meta.env.VITE_BACKEND_URL_LOCAL}/chat`,
+          `${import.meta.env.VITE_BACKEND_URL}/chat`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -65,7 +67,7 @@ export function ChatList({
         {chats.map((chat) => (
           <button
             key={chat._id}
-            onClick={() => onSelectChat(`conversation_${chat._id}`)}
+            onClick={() => onSelectChat(`conversation_${chat._id}`, userId)}
             className={`w-64 text-left p-2 rounded ${
               selectedChatId === `conversation_${chat._id}`
                 ? "bg-red-300 text-blue-800"

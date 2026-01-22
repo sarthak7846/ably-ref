@@ -14,7 +14,7 @@ import { adminToken, helperToken } from "./constants.ts";
 // });
 
 const adminClient = new Ably.Realtime({
-  authUrl: `${import.meta.env.VITE_BACKEND_URL_LOCAL}/chat/connect`,
+  authUrl: `${import.meta.env.VITE_BACKEND_URL}/chat/connect`,
   authHeaders: {
     Authorization: `Bearer ${adminToken}`, // Your JWT
   },
@@ -22,7 +22,7 @@ const adminClient = new Ably.Realtime({
 });
 
 const helperClient = new Ably.Realtime({
-  authUrl: `${import.meta.env.VITE_BACKEND_URL_LOCAL}/chat/connect`,
+  authUrl: `${import.meta.env.VITE_BACKEND_URL}/chat/connect`,
   authHeaders: {
     Authorization: `Bearer ${helperToken}`, // Your JWT
   },
